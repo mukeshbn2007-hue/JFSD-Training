@@ -115,8 +115,8 @@ The integration tests start an in-memory MongoDB-compatible server, so no databa
 * **Frontend:** `npm run build`, deploy `dist/` to Vercel / Netlify with `VITE_API_URL` set to the backend URL (SPA rewrites included).
 
 ## Live links
-* Frontend: `<add your deployed frontend URL here>`
-* Backend: `<add your deployed backend URL here>`
+* Frontend: https://jfsd-training.vercel.app
+* Backend: https://srms-backend-jdvz.onrender.com
 
 ## Folder structure
 ```
