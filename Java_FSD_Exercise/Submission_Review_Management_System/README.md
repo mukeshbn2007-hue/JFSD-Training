@@ -8,7 +8,7 @@ All data lives in MongoDB, and the status shown in the UI is always read back fr
 ## Tech stack
 | Layer | Technology |
 |-------|-----------|
-| Backend | Java 17, Spring Boot 3.4, Spring Security, Spring Data MongoDB, JJWT (JWT), Bean Validation |
+| Backend | Java 17, Spring Boot 3.4, Spring Security, Spring Data MongoDB, JJWT (JWT), Bean Validation, springdoc OpenAPI (Swagger UI) |
 | Database | MongoDB (Atlas or local) |
 | Frontend | React 18, React Router 6, Vite |
 | Tests | JUnit 5, MockMvc, in-memory MongoDB wire-protocol server (`mongo-java-server`) |
@@ -46,6 +46,8 @@ Base path `/api`. All endpoints except register/login/health require `Authorizat
 | GET | `/api/submissions?status=PENDING` | REVIEWER | all entries, optional status filter |
 | PATCH | `/api/submissions/{id}/review` | REVIEWER | `{decision: APPROVED\|REJECTED, comment}` |
 | GET | `/api/submissions/{id}` | owner or REVIEWER | one entry |
+
+**Swagger UI:** `https://srms-backend-jdvz.onrender.com/swagger-ui.html` (local: `http://localhost:8080/swagger-ui.html`). Call `POST /api/auth/login`, copy the `token`, click **Authorize** and paste it to try the protected endpoints. OpenAPI JSON is at `/v3/api-docs`.
 
 Error codes: `400` validation, `401` missing/invalid token, `403` wrong role or not the owner, `404` not found, `409` resubmission limit / already reviewed / duplicate email.
 
